@@ -11,6 +11,22 @@ This is the `MillerKit.AppStoreRating` module
 [`_shared/docs/SUITE-FINDINGS-AND-BACKLOG.md` §4.6](../../_shared/docs/SUITE-FINDINGS-AND-BACKLOG.md)
 has been asking for, with the three correctness bugs from §4.4 actually fixed.
 
+## ElevenLabsVoice
+
+A second, separate product: text-to-speech with the person's own ElevenLabs API
+key (voices, speech, and speech with word timings). It stores nothing, refuses
+redirects so the key cannot leave `api.elevenlabs.io`, and has no UI or
+strings. Calling it sends text to a third party, so the app must ask first and
+must not call it in a private or offline mode.
+
+```swift
+import ElevenLabsVoice
+
+let client = ElevenLabsClient(apiKey: keyFromKeychain)
+let voices = try await client.voices()
+let audio = try await client.speech(.init(text: "Hello.", voiceID: voices[0].id))
+```
+
 ## Wiring an app
 
 ```swift

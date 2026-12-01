@@ -23,6 +23,9 @@ let package = Package(
     ],
     products: [
         .library(name: "MillerKit", targets: ["MillerKit"]),
+        // Bring-your-own-key ElevenLabs speech. A separate product, so an app
+        // that does not use cloud voices links none of it.
+        .library(name: "ElevenLabsVoice", targets: ["ElevenLabsVoice"]),
     ],
     targets: [
         // The String Catalog is what makes `Bundle.module` exist, which is what
@@ -30,5 +33,7 @@ let package = Package(
         // Without a resource, SwiftPM doesn't synthesize the bundle at all.
         .target(name: "MillerKit", resources: [.process("Resources")]),
         .testTarget(name: "MillerKitTests", dependencies: ["MillerKit"]),
+        .target(name: "ElevenLabsVoice"),
+        .testTarget(name: "ElevenLabsVoiceTests", dependencies: ["ElevenLabsVoice"]),
     ]
 )
