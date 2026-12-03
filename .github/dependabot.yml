@@ -1,0 +1,12 @@
+# Updates are grouped and a new release waits two weeks before it is offered.
+version: 2
+updates:
+  - package-ecosystem: swift
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      all:
+        patterns: ["*"]
+    cooldown:
+      default-days: 14
