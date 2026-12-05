@@ -39,7 +39,7 @@ final class SuiteAppDefaultsTests: XCTestCase {
     /// an App Store build is Guideline 3.1.1 exposure. Exactly three carry it.
     func testOnlyTheFreeAppsCarryTheSupportRow() {
         let free = SuiteApp.all.filter { $0.supportURL != nil }.map(\.name).sorted()
-        XCTAssertEqual(free, ["Blip", "Glint", "Haven"])
+        XCTAssertEqual(free, ["Blip", "Glint", "Haven", "SnapEye"])
         for app in SuiteApp.all where app.supportURL != nil {
             XCTAssertEqual(app.supportURL, SuiteApp.defaultSupportURL, "\(app.name) must use the one support page")
         }

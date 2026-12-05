@@ -68,6 +68,13 @@ public extension SuiteApp {
         supportURL: SuiteApp.defaultSupportURL
     )
 
+    /// Free, open-source, donation-funded — the support row is on. Direct download
+    /// first; no App Store ID yet, so the rate row stays hidden until one exists.
+    static let snapEye = SuiteApp(
+        name: "SnapEye", appStoreID: nil, pageURL: page("snapeye"),
+        supportURL: SuiteApp.defaultSupportURL
+    )
+
     // ── Games ──────────────────────────────────────────────────────────────
     // Games get the rating prompt and the "other apps" link, but not the
     // guided bug-report form: a stuck player writes "it's too hard", and the
@@ -101,7 +108,7 @@ public extension SuiteApp {
     /// Add new apps here as well as above.
     static let all: [SuiteApp] = [
         .enterSpace, .haven, .ari, .sami, .panoOwl, .blip, .embr, .miSpeaks,
-        .deepSi, .lumaEditor, .revela, .sightQuick, .scriptureAlone, .glint,
+        .deepSi, .lumaEditor, .revela, .sightQuick, .scriptureAlone, .glint, .snapEye,
         .tilebreak, .triAdd, .zap, .kern, .pinline, .ridgeshot, .wiseFlyer,
     ]
 }
