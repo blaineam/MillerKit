@@ -1,2 +1,6 @@
 .build/
 build/
+
+soren-junit.xml
+soren-results.json
+soren-artifacts/
